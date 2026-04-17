@@ -1,0 +1,12 @@
+services:
+  rizz-bot:
+    image: ghcr.io/lucabucciferro1/rizz-bot:latest
+    container_name: rizz-bot
+    restart: unless-stopped
+    environment:
+      DISCORD_TOKEN: your-bot-token-here
+      DISCORD_CLIENT_ID: your-application-client-id-here
+      DISCORD_GUILD_ID: your-server-id-here
+      REGISTER_COMMANDS_ON_START: "true"
+    volumes:
+      - /DATA/AppData/rizz-bot/data:/app/data

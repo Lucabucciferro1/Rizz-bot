@@ -31,31 +31,47 @@ REGISTER_COMMANDS_ON_START=true
 
 ## CasaOS
 
-CasaOS can import the included [docker-compose.casaos.yml](c:/Users/lucab/Documents/Rizz%20bot/docker-compose.casaos.yml).
+This bot can run on CasaOS as a Docker app.
 
-1. In CasaOS, open the custom install/import flow for a compose app
-2. Build the image on the CasaOS machine from this project with `docker build -t rizz-bot:latest .`
-3. Paste the contents of `docker-compose.casaos.yml`
-4. Fill in `DISCORD_TOKEN`, `DISCORD_CLIENT_ID`, and `DISCORD_GUILD_ID`
-5. Keep the `/DATA/AppData/rizz-bot/data:/app/data` volume so entries persist
-6. Start the app
+Files included for that:
 
-The compose file defaults `REGISTER_COMMANDS_ON_START` to `true` so CasaOS will register the slash commands automatically on boot.
+- `Dockerfile`
+- `docker-compose.yml`
+- `.github/workflows/docker-publish.yml`
 
-## GitHub To CasaOS
+### Before you deploy
 
-If you want this to appear as a downloadable app source in CasaOS from GitHub:
+Push the repo to GitHub and let GitHub Actions publish the container image to GitHub Container Registry.
 
-1. Push this repo to GitHub
-2. Publish a container image to GitHub Container Registry by creating a release tag like `v1.0.0`
-3. Update [Apps/rizz-bot/docker-compose.yml](c:/Users/lucab/Documents/Rizz%20bot/Apps/rizz-bot/docker-compose.yml) with your real GitHub username and repo name
-4. In CasaOS, add this source URL:
+The workflow publishes:
 
 ```text
-https://github.com/YOUR_GITHUB_USERNAME/YOUR_REPO/archive/refs/heads/main.zip
+ghcr.io/lucabucciferro1/rizz-bot:latest
 ```
 
-The GitHub Actions workflow at [.github/workflows/docker-publish.yml](c:/Users/lucab/Documents/Rizz%20bot/.github/workflows/docker-publish.yml) publishes versioned images to GitHub Container Registry, which is what the CasaOS app definition pulls during install.
+Then edit `docker-compose.yml` and set:
+
+```text
+DISCORD_TOKEN: your-bot-token-here
+DISCORD_CLIENT_ID: your-application-client-id-here
+DISCORD_GUILD_ID: your-server-id-here
+```
+
+You can also change the host data folder if your CasaOS machine uses a different path:
+
+```text
+/DATA/AppData/rizz-bot/data:/app/data
+```
+
+### CasaOS deployment
+
+1. In GitHub, open the `Actions` tab and let the `Publish Docker Image` workflow run once.
+2. In the package settings, make sure the container package is visible to the system that will pull it.
+3. In CasaOS, use the custom compose/app option and load `docker-compose.yml`.
+4. Set your real `DISCORD_TOKEN`, `DISCORD_CLIENT_ID`, and `DISCORD_GUILD_ID`.
+5. Start the app.
+
+The bot data will be stored in the mounted CasaOS folder, so `entries.json` survives container restarts.
 
 ## Notes
 
