@@ -1,0 +1,56 @@
+name: rizz-bot
+
+services:
+  rizz-bot:
+    image: ghcr.io/Lucabucciferro1/rizz-bot:1.0.0
+    container_name: rizz-bot
+    restart: unless-stopped
+    environment:
+      DISCORD_TOKEN: your_bot_token_here
+      DISCORD_CLIENT_ID: your_application_client_id_here
+      DISCORD_GUILD_ID: your_server_id_here
+      REGISTER_COMMANDS_ON_START: "true"
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /app/data
+    x-casaos:
+      envs:
+        - container: DISCORD_TOKEN
+          description:
+            en_US: Discord bot token from the Discord Developer Portal.
+        - container: DISCORD_CLIENT_ID
+          description:
+            en_US: Discord application client ID.
+        - container: DISCORD_GUILD_ID
+          description:
+            en_US: Discord server ID where slash commands should be registered.
+        - container: REGISTER_COMMANDS_ON_START
+          description:
+            en_US: Register slash commands automatically when the container starts.
+      volumes:
+        - container: /app/data
+          description:
+            en_US: Persistent storage for saved names and details.
+
+x-casaos:
+  architectures:
+    - amd64
+    - arm64
+    - arm
+  main: rizz-bot
+  author: your-github-username
+  category: Utilities
+  description:
+    en_US: Discord bot for saving, editing, and listing rizz entries with persistent storage.
+  developer: your-github-username
+  icon: https://raw.githubusercontent.com/your-github-username/your-repo/main/Apps/rizz-bot/icon.png
+  tagline:
+    en_US: Track names and details in Discord with simple slash commands.
+  title:
+    en_US: Rizz Bot
+  tips:
+    before_install:
+      en_US: |
+        Replace the placeholder Docker image, author, and icon URL in this file after you publish your GitHub repository.
+        You will need your Discord bot token, client ID, and guild ID before installing.

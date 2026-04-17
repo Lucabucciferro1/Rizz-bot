@@ -42,6 +42,21 @@ CasaOS can import the included [docker-compose.casaos.yml](c:/Users/lucab/Docume
 
 The compose file defaults `REGISTER_COMMANDS_ON_START` to `true` so CasaOS will register the slash commands automatically on boot.
 
+## GitHub To CasaOS
+
+If you want this to appear as a downloadable app source in CasaOS from GitHub:
+
+1. Push this repo to GitHub
+2. Publish a container image to GitHub Container Registry by creating a release tag like `v1.0.0`
+3. Update [Apps/rizz-bot/docker-compose.yml](c:/Users/lucab/Documents/Rizz%20bot/Apps/rizz-bot/docker-compose.yml) with your real GitHub username and repo name
+4. In CasaOS, add this source URL:
+
+```text
+https://github.com/YOUR_GITHUB_USERNAME/YOUR_REPO/archive/refs/heads/main.zip
+```
+
+The GitHub Actions workflow at [.github/workflows/docker-publish.yml](c:/Users/lucab/Documents/Rizz%20bot/.github/workflows/docker-publish.yml) publishes versioned images to GitHub Container Registry, which is what the CasaOS app definition pulls during install.
+
 ## Notes
 
 - Data is stored in `data/entries.json`
