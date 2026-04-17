@@ -1,0 +1,14 @@
+{
+  "name": "rizz-bot",
+  "version": "1.0.0",
+  "description": "Discord bot for tracking rizz entries",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "register": "node src/register-commands.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.20.0",
+    "dotenv": "^16.4.5"
+  }
+}
